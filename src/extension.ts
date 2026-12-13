@@ -16,11 +16,12 @@
 import { getRedHatService, TelemetryService } from '@redhat-developer/vscode-redhat-telemetry/lib';
 import { RedHatService } from '@redhat-developer/vscode-redhat-telemetry';
 import { CodeAction as VSCodeAction, Hover as VSHover, CodeActionKind, Command as VSCommand, CompletionItem as VSCompletionItem, commands, Diagnostic as VSDiagnostic, ExtensionContext, extensions, window, workspace, TextDocument, FileCreateEvent, MarkedString, MarkdownString } from 'vscode';
-import { CancellationToken, CodeAction, CodeActionResolveRequest, Command, DidChangeConfigurationNotification, DocumentSelector, LanguageClientOptions, RequestType } from 'vscode-languageclient';
+import { CancellationToken, CodeAction, CodeActionResolveRequest, Command, DidChangeConfigurationNotification, DocumentSelector, LanguageClientOptions } from 'vscode-languageclient';
 import { LanguageClient } from 'vscode-languageclient/node';
 import { APPLY_CODE_ACTION_WITH_TELEMETRY } from './definitions/commands';
 import * as CommandKind from './definitions/lspCommandKind';
 import * as MicroProfileLS from './definitions/microProfileLSRequestNames';
+import { bindDelegateRequest } from './languageServer/delegateRequest';
 import { prepareExecutable } from './languageServer/javaServerStarter';
 import { collectMicroProfileJavaExtensions, handleExtensionChange, MicroProfileContribution } from './languageServer/plugin';
 import { RequirementsData, resolveRequirements } from './languageServer/requirements';
@@ -170,12 +171,11 @@ async function doActivate(context: ExtensionContext) {
   });
 
   function bindRequest(request: string) {
-    const requestType = new RequestType(request);
-    languageClient.onRequest(requestType, async (params, token: CancellationToken) => {
+    bindDelegateRequest(languageClient, request, async (method: string, params: unknown, token: CancellationToken) => {
       await api.serverReady();
       return commands.executeCommand(
         "java.execute.workspaceCommand",
-        request,
+        method,
         params,
         token
       );
