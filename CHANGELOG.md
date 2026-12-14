@@ -1,5 +1,14 @@
 # Tools for MicroProfile Changelog
 
+## [0.19.0](https://github.com/redhat-developer/vscode-microprofile/milestone/20?closed=1) (14 December, 2026)
+
+### Bug Fixes
+ * `workspace/symbol` (Ctrl+T) fails with "defines 1 params but received none" for `microprofile/java/workspaceLabels` in 0.18.0. See [#630](https://github.com/redhat-developer/vscode-microprofile/issues/630).
+
+### Build
+ * Bump to Java 25 in the release job. See [#632](https://github.com/redhat-developer/vscode-microprofile/issues/632).
+ * Bump vscode-languageclient to version 10. See [#636](https://github.com/redhat-developer/vscode-microprofile/pull/636).
+
 ## [0.18.0](https://github.com/redhat-developer/vscode-microprofile/milestone/19?closed=1) (24 August, 2026)
 
 ### Bug Fixes
