@@ -10,7 +10,7 @@
   "license": "Apache-2.0",
   "bugs": "https://github.com/redhat-developer/vscode-microprofile/issues",
   "engines": {
-    "vscode": "^1.65.0"
+    "vscode": "^1.91.0"
   },
   "galleryBanner": {
     "color": "#1d2f42",
@@ -299,7 +299,7 @@
     "@types/fs-extra": "^11.0.4",
     "@types/mocha": "^10.0.10",
     "@types/node": "22.x",
-    "@types/vscode": "^1.65.0",
+    "@types/vscode": "^1.91.0",
     "@vscode/test-electron": "^3.1.0",
     "eslint": "^10.8.1",
     "eslint-webpack-plugin": "^6.0.0",
@@ -317,6 +317,6 @@
     "expand-home-dir": "0.0.3",
     "glob": "^13.0.6",
     "jdk-utils": "^0.7.0",
-    "vscode-languageclient": "^9.0.1"
+    "vscode-languageclient": "^10.1.2"
   }
 }
